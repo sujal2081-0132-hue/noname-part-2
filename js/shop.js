@@ -42,7 +42,35 @@
   });
   $('.modal-x').onclick=()=>$('#qv').hidden=true;
   $('#qv').addEventListener('click',e=>{if(e.target===$('#qv'))$('#qv').hidden=true;});
-  apply();
-  renderBag();
+document.addEventListener('products:loaded', () => {   const cf = $('#checkoutForm');
+  if (cf) {
+    cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = new FormData(cf);
+      const items = (window.bag || []).map(b => ({ product_id: b.id || null, quantity: b.qty, size: 'Free Size', color: 'Default' }));
+      // need product_id; bag items currently lack id. fallback: lookup by name in PRODUCTS
+      const mapped = (window.bag || []).map(b => {
+        const p = (window.PRODUCTS || []).find(x => x.name === b.name);
+        return { product_id: p ? p.id : null, quantity: b.qty, size: 'Free Size', color: 'Default' };
+      }).filter(x => x.product_id);
+      const payload = {
+        customer_name: f.get('name'),
+        customer_phone: f.get('phone'),
+        customer_email: f.get('email'),
+        delivery_address: f.get('address'),
+        city: f.get('city'),
+        items: mapped
+      };
+      const res = await fetch('/api/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      const msg = $('#checkoutMsg');
+      if (!res.ok) { msg.textContent = data.error || 'Order failed'; msg.style.color = '#e8b4a8'; return; }
+      msg.textContent = 'Order ' + data.orderNumber + ' created.'; msg.style.color = '#b9d7b0';
+      const waMsg = ['Hello NONAME!', 'Order: ' + data.orderNumber, 'Name: ' + payload.customer_name, 'Total: NPR ' + data.total, 'Please share payment QR/instructions.'].join('\n');
+      const num = (window.WHATSAPP_NUMBER || '977XXXXXXXXXX');
+      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(waMsg), '_blank', 'noopener');
+      window.bag.length = 0; if (window.saveBag) window.saveBag(); if (window.renderBag) window.renderBag();
+    });
+  } });
 })();
 const wf=document.getElementById('waFloat'); if(wf){ wf.href=waLink(enquiryMessage()); wf.target='_blank'; wf.rel='noopener'; }

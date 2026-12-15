@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NONAME Admin Login</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+<main class="auth-wrap">
+  <h1>NONAME Admin</h1>
+  <form id="adminLoginForm">
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button type="submit" class="btn dark">Sign In</button>
+  </form>
+  <p id="msg"></p>
+  <button id="resetBtn" class="btn ghost">Forgot password</button>
+</main>
+<script src="../js/supabase.js"></script>
+<script src="../admin/admin.js"></script>
+</body>
+</html>
+EOF

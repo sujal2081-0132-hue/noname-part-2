@@ -1,10 +1,18 @@
 (() => {
   'use strict';
+  if (!window.PRODUCTS || !window.PRODUCTS.length) {
+    document.addEventListener('products:loaded', () => location.reload());
+    return;
+  }
   const $ = s => document.querySelector(s);
   const npr = n => 'NPR ' + n.toLocaleString('en-IN');
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
-  const p = (window.PRODUCTS||[]).find(x=>x.id===id) || PRODUCTS[0];
+document.addEventListener('products:loaded', () => {
+  const p = (window.PRODUCTS||[]).find(x=>x.id===id) || (window.PRODUCTS||[])[0];
+  // re-run original init by reloading page? simpler: reload
+  location.reload();
+});
   const imgs = [p.img, p.img, p.img];
   const detail = $('#pdetail');
   detail.innerHTML = `

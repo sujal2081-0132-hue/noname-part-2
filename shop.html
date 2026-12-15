@@ -27,6 +27,19 @@
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"><div class="d-head"><h2>YOUR BAG</h2><button class="ic" id="drawerX">X</button></div><ul id="bagList"></ul><div class="d-foot"><div class="sub-row"><span>Subtotal</span><span id="subtotal">NPR 0</span></div><button class="btn dark" id="bagOrder">ORDER VIA WHATSAPP</button><button class="btn ghost" id="bagClear">CLEAR BAG</button></div></aside>
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
+<script src="js/supabase.js"></script>
+<script src="js/products-data.js"></script><section id="checkout" style="max-width:600px;margin:40px auto;">
+  <h2>Checkout</h2>
+  <form id="checkoutForm">
+    <input name="name" placeholder="Full name" required>
+    <input name="phone" placeholder="Phone" required>
+    <input name="email" placeholder="Email (optional)">
+    <input name="address" placeholder="Delivery address" required>
+    <input name="city" placeholder="City">
+    <button class="btn dark" type="submit">Place Order</button>
+  </form>
+  <p id="checkoutMsg"></p>
+</section>
 </body>
 </html>
 <script src="js/config.js"></script>

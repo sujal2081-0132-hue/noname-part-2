@@ -100,6 +100,7 @@
       <div class="t"><img src="${img(p[2], 300)}" alt="${p[0]}" loading="lazy"></div>
       <div><h3>${p[0]}</h3><p class="price">${npr(p[1])}</p></div>
       <div class="fan-btns"><button class="btn dark wa-btn">ORDER ON WHATSAPP</button><button class="btn ghost add-btn">ADD TO BAG</button></div></div>`;
+document.addEventListener('products:loaded', () => {
   $$('[data-list]').forEach(el => {
     const k = el.dataset.list;
     el.innerHTML = k === 'new' ? P.new.map(p => card(p, 'NEW ARRIVAL')).join('')
@@ -107,6 +108,7 @@
       : k === 'lim' ? P.lim.map(p => card(p, 'LIMITED')).join('')
       : P.fan.map(fanItem).join('');
   });
+});
   $$('img[data-img]').forEach(i => i.src = img(i.dataset.img, 1000));
   $$('.slide').forEach(s => s.style.backgroundImage = `url("${img(s.dataset.bg, 1800)}")`);
   // Fallback: if a remote photo fails, keep a neutral beige tile (swap in your own files in assets/images)
@@ -218,13 +220,21 @@
   }, { passive: true });
 
   /* ---------- Newsletter ---------- */
-  $('#news').addEventListener('submit', e => {
+  $('#news').addEventListener('submit', async e => {
     e.preventDefault();
     const v = $('#email').value.trim(), m = $('#newsMsg');
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    m.textContent = ok ? 'Thanks for subscribing. You’re on the list.' : 'Enter a valid email address, like name@example.com.';
-    m.style.color = ok ? '#b9d7b0' : '#e8b4a8';
-    if (ok) e.target.reset();
+    if (!ok) { m.textContent = 'Enter a valid email address, like name@example.com.'; m.style.color = '#e8b4a8'; return; }
+    try {
+      const client = window.supabaseClient || await window.initSupabase();
+      const { error } = await client.from('newsletter_subscribers').insert({ email: v });
+      if (error) {
+        if (error.code === '23505') { m.textContent = 'You are already subscribed.'; m.style.color = '#b9d7b0'; }
+        else { m.textContent = error.message; m.style.color = '#e8b4a8'; }
+      } else {
+        m.textContent = 'Thanks for subscribing. You’re on the list.'; m.style.color = '#b9d7b0'; e.target.reset();
+      }
+    } catch (err) { m.textContent = 'Subscription failed.'; m.style.color = '#e8b4a8'; }
   });
   $('#yr').textContent = new Date().getFullYear();
 })();
