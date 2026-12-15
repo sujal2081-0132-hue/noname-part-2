@@ -1,49 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NONAME – Shop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/shop.css">
-</head>
-<body>
-<header class="nav"><div class="nav-in"><a href="index.html" class="logo">NONAME</a><nav class="menu"><a href="index.html">Home</a><a href="shop.html" class="on">Shop</a></nav><div class="icons"><button class="ic" id="bagBtn" aria-label="Open shopping bag"><svg><use href="#i-bag"/></svg><span id="bagCount" class="count" hidden>0</span></button></div></div></header>
-<main id="main" class="wrap">
-<section class="sec"><div class="head"><h2>SHOP</h2><p>Browse the full NONAME catalogue.</p></div>
-<div class="filters">
-<input id="search" type="search" placeholder="Search products">
-<select id="category"><option value="all">All Categories</option><option>T-Shirts</option><option>Henley Shirts</option><option>Casual Wear</option><option>Basic Formal Wear</option><option>Winter Collection</option></select>
-<select id="collection"><option value="all">All Collections</option><option>New Arrivals</option><option>Best Sellers</option><option>Fan Favorites</option><option>Limited Edition</option></select>
-<select id="sort"><option value="default">Sort: Default</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name">Name: A-Z</option></select>
-</div>
-<div class="grid" id="productGrid"></div>
-</section>
-</main>
-<div class="modal" id="qv" role="dialog" aria-modal="true" hidden><div class="modal-box"><button class="ic modal-x" aria-label="Close">X</button><img id="qvImg" alt=""><div class="modal-txt"><span class="badge">FREE SIZE</span><h3 id="qvName"></h3><p id="qvPrice" class="price"></p><p id="qvDesc" class="muted"></p><button class="btn dark" id="qvWa">ORDER ON WHATSAPP</button><button class="btn ghost" id="qvAdd">ADD TO BAG</button></div></div></div>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true"><div class="d-head"><h2>YOUR BAG</h2><button class="ic" id="drawerX">X</button></div><ul id="bagList"></ul><div class="d-foot"><div class="sub-row"><span>Subtotal</span><span id="subtotal">NPR 0</span></div><button class="btn dark" id="bagOrder">ORDER VIA WHATSAPP</button><button class="btn ghost" id="bagClear">CLEAR BAG</button></div></aside>
-<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a>
-<script src="js/env.js"></script>
-<script src="js/supabase.js"></script></body>
-<script src="js/products-data.js"></script><section id="checkout" style="max-width:600px;margin:40px auto;">
-  <h2>Checkout</h2>
-  <form id="checkoutForm">
-    <input name="name" placeholder="Full name" required>
-    <input name="phone" placeholder="Phone" required>
-    <input name="email" placeholder="Email (optional)">
-    <input name="address" placeholder="Delivery address" required>
-    <input name="city" placeholder="City">
-    <button class="btn dark" type="submit">Place Order</button>
-  </form>
-  <p id="checkoutMsg"></p>
-</section>
-</body>
-</html>
-<script src="js/config.js"></script>
-<script src="js/products.js"></script>
-<script src="js/bag.js"></script>
-<script src="js/shop.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — NONAME</title><meta name="description" content="NONAME — Wear Your Own Identity. Minimal streetwear, WhatsApp checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="shop">
+<header class="site" id="site-header"></header><main>
+<section class="container" style="padding:56px 0 76px"><div class="eyebrow">Shop NONAME</div><h1 style="font-size:clamp(44px,7vw,84px);letter-spacing:-.05em;margin:10px 0">Wear your own identity.</h1>
+<div id="demo-note"></div><div class="chips" id="chips"></div>
+<div class="toolbar searchbar"><input id="search" placeholder="Search tees, jackets, denim...">
+<select id="category-filter"></select>
+<select id="sort"><option value="new">Sort: newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+<div class="grid" id="products"></div></section>
+</main><footer id="site-footer"></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body></html>

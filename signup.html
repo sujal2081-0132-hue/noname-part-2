@@ -1,32 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NONAME – Sign Up</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/auth.css">
-</head>
-<body>
-<header class="nav"><div class="nav-in"><a href="index.html" class="logo">NONAME</a></div></header>
-<main class="wrap auth-wrap">
-<form class="auth-card" id="signupForm" novalidate>
-<h1>SIGN UP</h1>
-<label>Full name<input type="text" id="name" required></label>
-<label>Email<input type="email" id="email" required></label>
-<label>Phone number<input type="tel" id="phone" required></label>
-<label>Password<div class="pw"><input type="password" id="password" required><button type="button" class="toggle" data-target="password">Show</button></div></label>
-<label>Confirm password<div class="pw"><input type="password" id="confirm" required><button type="button" class="toggle" data-target="confirm">Show</button></div></label>
-<button class="btn dark" type="submit">CREATE ACCOUNT</button>
-<p id="msg" role="status"></p>
-<p class="muted">Already have an account? <a href="login.html">Login</a></p>
-</form>
-</main>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/env.js"></script>
-<script src="js/supabase.js"></script></body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create your identity — NONAME</title><meta name="description" content="NONAME — Wear Your Own Identity. Minimal streetwear, WhatsApp checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body data-page="signup">
+<header class="site" id="site-header"></header><main>
+<section class="auth-wrap container"><form class="auth-card" id="auth-form" onsubmit="return false"><div class="eyebrow">NONAME account</div><h1>Create your identity</h1>
+<p class="muted">Accounts are powered by Supabase Auth. You can also check out as a guest on WhatsApp.</p><div id="demo-note"></div>
+<div class="field"><label>Full name</label><input name="full_name" required></div><div class="field"><label>Phone</label><input name="phone" placeholder="98XXXXXXXX"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" minlength="6" required></div><p id="auth-status" class="notice" role="status" style="display:none"></p><button class="btn full" id="auth-submit">Sign up</button><p class="muted">Already have an account? <a href="login.html"><b>Login</b></a></p></form></section></main><footer id="site-footer"></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+</body></html>

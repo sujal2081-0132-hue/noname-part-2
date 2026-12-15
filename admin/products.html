@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products — NONAME</title><meta name="description" content="NONAME — Wear Your Own Identity. Minimal streetwear, WhatsApp checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body data-page="admin-products">
+<div class="admin-shell"><aside class="sidebar" id="admin-sidebar"></aside><main class="admin-main"><div id="demo-note"></div>
+<div class="eyebrow">NONAME admin</div><h1>Products</h1>
+<form class="panel" id="product-form"><h2 id="product-form-title">Add product</h2><div class="form-grid">
+<div class="field"><label>Name</label><input id="p-name" required></div>
+<div class="field"><label>Category</label><select id="p-category" required></select></div>
+<div class="field"><label>Price (Rs.)</label><input id="p-price" type="number" min="0" step="1" required></div>
+<div class="field"><label>Compare-at price</label><input id="p-compare" type="number" min="0" step="1"></div>
+<div class="field"><label>Stock</label><input id="p-stock" type="number" min="0" value="10"></div>
+<div class="field"><label>Sizes (comma separated)</label><input id="p-sizes" placeholder="S, M, L, XL"></div>
+<div class="field"><label>Image URL</label><input id="p-image" placeholder="https://..."></div>
+<div class="field"><label>Or upload image (Supabase Storage)</label><input id="p-file" type="file" accept="image/*"></div>
+<div class="field"><label>Image preview</label><img id="p-preview" alt="" style="width:120px;aspect-ratio:4/5;object-fit:cover;background:var(--cream)"></div>
+</div><div class="field"><label>Description</label><textarea id="p-desc" rows="3"></textarea></div>
+<label class="row"><input type="checkbox" id="p-featured"> Featured</label>
+<label class="row"><input type="checkbox" id="p-active" checked> Active / visible in shop</label>
+<div class="row" style="margin-top:16px"><button class="btn">Save product</button><button type="button" class="btn ghost" id="reset-product">Clear</button></div></form>
+<div class="panel" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><b id="product-count"></b><input id="product-search" type="search" placeholder="Search products…" style="flex:1;min-width:200px;padding:.7rem;border:1px solid var(--beige)"></div>
+<div class="table-wrap"><table><thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="product-rows"></tbody></table></div>
+</main></div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body></html>

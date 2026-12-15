@@ -1,26 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NONAME Admin Login</title>
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/auth.css">
-</head>
-<body class="auth-page">
-<main class="auth-wrap">
-  <h1>NONAME Admin</h1>
-  <form id="adminLoginForm">
-    <input id="email" type="email" placeholder="Email" required>
-    <input id="password" type="password" placeholder="Password" required>
-    <button type="submit" class="btn dark">Sign In</button>
-  </form>
-  <p id="msg"></p>
-  <button id="resetBtn" class="btn ghost">Forgot password</button>
-</main>
-<script src="../js/env.js"></script>
-<script src="../js/supabase.js"></script>
-<script src="../admin/admin.js"></script>
-</body>
-</html>
-EOF
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin login — NONAME</title><meta name="description" content="NONAME — Wear Your Own Identity. Minimal streetwear, WhatsApp checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body data-page="admin-login">
+
+<section class="auth-wrap container"><form class="auth-card" id="admin-login-form" onsubmit="return false"><div class="eyebrow">NONAME admin</div><h1>Admin login</h1>
+<p class="muted">Log in with the email and password of the user you created in <b>Supabase → Authentication → Users</b> (the one with role <code>admin</code>). No new account is needed. Note: this is not your supabase.com login unless you used the same email and password there.</p><div id="demo-note"></div><p id="admin-status" role="status" style="display:none;padding:12px 14px;border-radius:4px;font-weight:600"></p>
+<div class="field"><label>Email</label><input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Your Supabase Auth password"></div>
+<button class="btn full" id="admin-submit">Enter dashboard</button><p class="muted"><a href="../index.html"><b>← Back to store</b></a></p></form></section>
+
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body></html>

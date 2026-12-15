@@ -1,3 +1,14 @@
-<!DOCTYPE html>
-<html><head><meta http-equiv="refresh" content="0; url=login.html"></head><body></body></html>
-EOF
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — NONAME</title><meta name="description" content="NONAME — Wear Your Own Identity. Minimal streetwear, WhatsApp checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/styles.css"></head>
+<body data-page="admin-dashboard">
+<div class="admin-shell"><aside class="sidebar" id="admin-sidebar"></aside><main class="admin-main"><div id="demo-note"></div>
+<div class="eyebrow">NONAME admin</div><h1>Dashboard</h1><p class="muted" id="admin-who"></p>
+<div class="row" style="margin:0 0 1.4rem"><a class="btn" href="/admin/products">+ Add / manage products</a><a class="btn ghost" href="/admin/orders">View orders</a><a class="btn ghost" href="/shop">View store</a></div>
+<div class="grid" id="stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+<section class="panel" style="margin-top:22px"><h2>Low stock (5 or fewer)</h2><div id="low-stock"><p class="muted">Loading…</p></div></section>
+<section class="panel" style="margin-top:22px"><h2>Recent orders</h2><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent-orders"></tbody></table></div></section>
+</main></div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body></html>
