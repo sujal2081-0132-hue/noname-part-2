@@ -1,0 +1,8 @@
+.auth-wrap{display:grid;place-items:center;padding:4rem 0}
+.auth-card{max-width:420px;width:100%;display:flex;flex-direction:column;gap:1rem;background:#fff;padding:2rem;border:1px solid var(--cream)}
+.auth-card h1{font-size:1.8rem;font-weight:800;letter-spacing:.05em}
+.auth-card label{display:flex;flex-direction:column;gap:.4rem;font-size:.85rem;font-weight:600}
+.auth-card input{padding:.8rem 1rem;border:1.5px solid var(--beige);font:inherit}
+.pw{display:flex}.pw input{flex:1;border-right:0}.toggle{border:1.5px solid var(--beige);padding:0 .8rem;font-size:.75rem}
+.remember{flex-direction:row;align-items:center;gap:.5rem;font-weight:400}
+#msg{min-height:1.5rem;font-size:.85rem}

@@ -1,0 +1,27 @@
+const PRODUCTS = [
+  {id:'p01',name:'Classic Oversized Tee',price:1890,category:'T-Shirts',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p01'),desc:'Relaxed oversized fit in soft cotton.'},
+  {id:'p02',name:'Essential Long Sleeve Henley',price:2450,category:'Henley Shirts',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p02'),desc:'Long sleeve henley with button placket.'},
+  {id:'p03',name:'Relaxed Fit Winter Tee',price:2190,category:'Winter Collection',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p03'),desc:'Warm winter tee for layering.'},
+  {id:'p04',name:'Everyday Basic Tee',price:1490,category:'T-Shirts',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p04'),desc:'Everyday essential basic tee.'},
+  {id:'p05',name:'Minimalist Henley Shirt',price:2290,category:'Henley Shirts',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p05'),desc:'Minimal henley in neutral tones.'},
+  {id:'p06',name:'Premium Casual Shirt',price:2790,category:'Casual Wear',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p06'),desc:'Premium casual shirt for daily wear.'},
+  {id:'p07',name:'Winter Layering Essential',price:3190,category:'Winter Collection',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p07'),desc:'Layering essential for cold days.'},
+  {id:'p08',name:'Essential Oversized Sweatshirt',price:3490,category:'Winter Collection',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p08'),desc:'Oversized sweatshirt comfort.'},
+  {id:'p09',name:'Signature Oversized Tee',price:1990,category:'T-Shirts',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p09'),desc:'Signature oversized tee.'},
+  {id:'p10',name:'Soft Cotton Henley',price:2350,category:'Henley Shirts',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p10'),desc:'Soft cotton henley.'},
+  {id:'p11',name:'Relaxed Everyday Shirt',price:2590,category:'Casual Wear',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p11'),desc:'Relaxed everyday shirt.'},
+  {id:'p12',name:'Weekend Layer Tee',price:1790,category:'T-Shirts',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p12'),desc:'Weekend layering tee.'},
+  {id:'p13',name:'Cloud Oversized Tee',price:1950,category:'T-Shirts',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p13'),desc:'Cloud soft oversized tee.'},
+  {id:'p14',name:'Daily Long Sleeve',price:2250,category:'Casual Wear',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p14'),desc:'Daily long sleeve.'},
+  {id:'p15',name:'Easy Overshirt',price:2990,category:'Casual Wear',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p15'),desc:'Easy overshirt.'},
+  {id:'p16',name:'Studio Edition Tee',price:3290,category:'T-Shirts',collection:'Limited Edition',badge:'LIMITED',available:true,img:img('p16'),desc:'Studio edition tee.'},
+  {id:'p17',name:'Midnight Layer Shirt',price:3990,category:'Basic Formal Wear',collection:'Limited Edition',badge:'LIMITED',available:true,img:img('p17'),desc:'Midnight layer shirt.'},
+  {id:'p18',name:'Noir Oversized Henley',price:3590,category:'Henley Shirts',collection:'Limited Edition',badge:'LIMITED',available:true,img:img('p18'),desc:'Noir oversized henley.'},
+  {id:'p19',name:'Ash Winter Overlayer',price:4590,category:'Winter Collection',collection:'Limited Edition',badge:'LIMITED',available:true,img:img('p19'),desc:'Ash winter overlayer.'},
+  {id:'p20',name:'Formal Essential Shirt',price:3290,category:'Basic Formal Wear',collection:'New Arrivals',badge:'NEW ARRIVAL',available:true,img:img('p20'),desc:'Formal essential shirt.'},
+  {id:'p21',name:'Winter Knit Henley',price:3790,category:'Henley Shirts',collection:'Winter Collection',badge:'WINTER',available:true,img:img('p21'),desc:'Winter knit henley.'},
+  {id:'p22',name:'Casual Weekend Shirt',price:2490,category:'Casual Wear',collection:'Best Sellers',badge:'BEST SELLER',available:true,img:img('p22'),desc:'Casual weekend shirt.'},
+  {id:'p23',name:'Basic Formal Tee',price:1690,category:'Basic Formal Wear',collection:'Fan Favorites',badge:'FAN FAVORITE',available:true,img:img('p23'),desc:'Basic formal tee.'},
+  {id:'p24',name:'Winter Essential Hoodie',price:4290,category:'Winter Collection',collection:'Limited Edition',badge:'LIMITED',available:true,img:img('p24'),desc:'Winter essential hoodie.'}
+];
+if(typeof window!=='undefined') window.PRODUCTS=PRODUCTS;

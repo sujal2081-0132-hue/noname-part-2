@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NONAME – Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<header class="nav"><div class="nav-in"><a href="index.html" class="logo">NONAME</a></div></header>
+<main class="wrap auth-wrap">
+<form class="auth-card" id="loginForm" novalidate>
+<h1>LOGIN</h1>
+<label>Email<input type="email" id="email" required></label>
+<label>Password<div class="pw"><input type="password" id="password" required><button type="button" class="toggle" data-target="password">Show</button></div></label>
+<label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+<a href="#" class="muted" data-toast="Password reset coming soon">Forgot password?</a>
+<button class="btn dark" type="submit">LOGIN</button>
+<p id="msg" role="status"></p>
+<p class="muted">No account? <a href="signup.html">Create one</a></p>
+</form>
+</main>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
